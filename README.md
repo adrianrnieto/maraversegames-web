@@ -128,6 +128,10 @@ python -m http.server 8000
    date. Keep [`delete-data.html`](delete-data.html) and the Play Data safety notes in
    [`docs/play-data-safety.md`](docs/play-data-safety.md) in step with it. Google Play requires a public
    privacy-policy URL, and it is the URL the AdMob consent message links to.
+3. **`security.txt` expiry** — [`.well-known/security.txt`](.well-known/security.txt)
+   carries `Expires: 2027-12-01`. **Renew it in November 2027** (move the date one year
+   ahead); once it lapses, Cloudflare Security Center flags "Security.txt no configurado"
+   again.
 
 ### Social proof
 
