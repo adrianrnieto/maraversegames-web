@@ -23,7 +23,7 @@
   <div class="legal">
     <a class="back" href="index.html">← Back</a>
     <h1>Account and Data Deletion</h1>
-    <p>Wildlife Collection by Maraverse Games · Last updated: 28 October 2026</p>
+    <p>Wildlife Collection by Maraverse Games · Last updated: 22 December 2026</p>
 
     <p>This page explains how to delete your <strong>Wildlife Collection</strong>
       account and the data associated with the app, published on Google Play by
@@ -34,15 +34,17 @@
     <p>If you signed in with <strong>Google Play Games</strong>, the app created an
       account for you in Firebase Authentication (a Google service). It holds a
       pseudonymous user ID, your Play Games player name, the link to your Play Games
-      profile, the dates the account was created and last used, and possibly your
-      Google account email address (see our <a href="privacy.html">Privacy
+      profile, and the dates the account was created and last used; we do not receive
+      your email address (see our <a href="privacy.html">Privacy
       Policy</a>, section 2.6). While you are signed in, the app also keeps a backup
       copy of your game progress in the cloud (Cloud Firestore, a Google service): your
       collection, coins, quests, achievements and settings, your in-game profile name
       if you set one, and a daily and a weekly copy of it for recovery (section 2.7 of
       the Privacy Policy), and your entry in the leaderboard, which other signed-in
       players can see: your profile name, avatar, number of cards and experience
-      points (section 2.8). Deleting your account deletes all of it.</p>
+      points (section 2.8), and your entries in the weekly event and Wild Trivia
+      rankings, where other signed-in players see your profile name, avatar and points
+      for the week. Deleting your account deletes all of it.</p>
 
     <h3>Delete it in the app</h3>
     <ol>
@@ -51,8 +53,8 @@
       <li>Tap <strong>Delete cloud account</strong> and confirm with
         <strong>Delete</strong>.</li>
     </ol>
-    <p>The app first deletes your cloud save, its daily and weekly copies and your
-      leaderboard entry, then the account, straight away. If the save cannot be deleted (for example, you are
+    <p>The app first deletes your cloud save, its daily and weekly copies, your
+      leaderboard entry and your weekly event and Wild Trivia ranking entries, then the account, straight away. If the save cannot be deleted (for example, you are
       offline), the account is not deleted either and the app tells you, so you can
       try again. If the app asks you to sign in with
       Play Games once more, that is Google confirming it is you before the account
@@ -66,16 +68,15 @@
       "Connected as …", and in the Google Play Games app on your profile). If you
       still have the app, you can also include the data ID from
       <code>Settings › Privacy</code>. We will delete the account together with your cloud save, its
-      copies and your leaderboard entry, and confirm by email within one month. We may ask you a question to make sure the request
+      copies, your leaderboard entry and your weekly ranking entries, and confirm by email within one month. We may ask you a question to make sure the request
       comes from the account's owner.</p>
 
     <h3>What is deleted and what is kept</h3>
     <ul>
       <li><strong>Deleted:</strong> the Firebase account — the user ID, your Play
-        Games player name, the link to your Play Games profile, and the email address
-        if Google provided one — and your cloud save with its daily and weekly
-        copies, including the in-game profile name stored in them, and your
-        leaderboard entry. They are removed
+        Games player name, and the link to your Play Games profile — and your cloud save with its daily
+        and weekly copies, including the in-game profile name stored in them, your
+        leaderboard entry and your weekly event and Wild Trivia ranking entries. They are removed
         from Firebase Authentication and Cloud Firestore straight away; any residual
         copies in Google's systems are removed according to Google's own deletion
         timelines.</li>
@@ -87,7 +88,7 @@
         settings.</li>
     </ul>
     <p>Uninstalling the app does <strong>not</strong> delete the account. Unless you
-      delete it, the account, your cloud save and your leaderboard entry are kept, with no automatic expiry,
+      delete it, the account, your cloud save and your leaderboard and ranking entries are kept, with no automatic expiry,
       so that you can recover your game on another device.</p>
 
     <h2>2. Your game data (on your device)</h2>
@@ -101,13 +102,13 @@
       note that signing in again on a reinstalled app restores it.</p>
 
     <h2>3. Data collected by third-party services</h2>
-    <p>The app sends a limited amount of pseudonymous data to third parties to run and improve the game: anonymous usage analytics (Google Analytics for Firebase), rewarded-ads data including the advertising identifier (Google AdMob), and crash diagnostics (Sentry). This data is not linked to your name or to your sign-in account.</p>
-    <p>Because it isn't tied to an account, the most reliable way to remove it is directly from your device:</p>
+    <p>The app sends a limited amount of pseudonymous data to third parties to run and improve the game: anonymous usage analytics (Google Analytics for Firebase), rewarded-ads data including the advertising identifier (Google AdMob), and crash diagnostics (Sentry). This data is not linked to your name. If you signed in, analytics events are also linked to a one-way hash of your sign-in account's user ID (never the ID itself), and crash reports include the user ID, so that an error can be matched with your cloud save (Privacy Policy, sections 2.1 and 2.3). Deleting your account in the app removes that link from later analytics events and from later crash reports.</p>
+    <p>Because it is mostly tied to your installation rather than an account, the most reliable way to remove it is directly from your device:</p>
     <ul>
       <li><strong>Clear the app's data or uninstall it.</strong> This wipes all on-device data and resets the app's analytics identifier, so future analytics are no longer linked to your device.</li>
       <li><strong>Reset or delete your advertising ID</strong> in <code>Settings › Privacy › Ads</code>. This stops ads data being associated with your device.</li>
     </ul>
-    <p>The pseudonymous data already collected is automatically deleted under each service's data-retention limits. If you would still like us to remove specific records, email <a href="mailto:support@maraversegames.com">support@maraversegames.com</a> and include your in-app data ID (see below); because this data has no account attached, we will delete whatever we can identify.</p>
+    <p>The pseudonymous data already collected is automatically deleted under each service's data-retention limits. If you would still like us to remove specific records, email <a href="mailto:support@maraversegames.com">support@maraversegames.com</a> and include your in-app data ID (see below); if you signed in, also include your Play Games player name; we will delete whatever we can identify.</p>
     <p>You can find your in-app data ID in the game under <code>Settings › Privacy</code>, where <strong>Request data deletion</strong> also opens an email to us with the ID already filled in. Including it lets us locate and delete the analytics records for your installation.</p>
 
     <h2>Contact</h2>

@@ -62,8 +62,9 @@
       does <strong>not</strong> include your name, email, or the contents of your
       collection, and it is not used to personally identify you. If you sign in to
       cloud saving with Google Play Games, these events are also linked to an
-      app-specific identifier derived from your cloud account (a one-way hash, not
-      your name, email, or Google account), so that the same player can be
+      app-specific identifier derived from your cloud account (a one-way hash of its
+      user ID, section 2.6; never the user ID itself, your name, email, or Google
+      account), so that the same player can be
       recognised across devices. Deleting your cloud account in Settings stops this
       link for later events. You can see the
       pseudonymous identifier for your own installation in the app under
@@ -141,20 +142,22 @@
         <code>Settings › Account</code> as "Connected as …";</li>
       <li>the link to your Play Games profile that Firebase needs to recognise you
         the next time you sign in, and the dates the account was created and last
-        used, which Firebase records for every account;</li>
-      <li>possibly your <strong>Google account email address</strong>. The sign-in
-        library the app uses always asks Google for it, so Google may pass it to
-        Firebase with the account. The app itself does not read, show, or use it.</li>
+        used, which Firebase records for every account.</li>
     </ul>
-    <p>We never ask you for a password or a phone number — the sign-in is handled
-      entirely by Google. To keep the
+    <p>We do not receive your email address or your Google password: the sign-in
+      does not ask Google for your email, so it is not part of the account. We never
+      ask you for a phone number either — the sign-in is handled entirely by
+      Google. To keep the
       sign-in secure and prevent abuse, Firebase Authentication also processes your
       IP address and basic technical information about the app (such as the SDK
       version and device platform) when you sign in.</p>
     <p><strong>What it is for:</strong> identifying you as a player, to show
       you that you are connected and to link your cloud save (section 2.7) to you.
-      The account ID is not attached to the analytics, advertising, or
-      crash-diagnostic data described above.</p>
+      The account ID itself is not sent with the analytics or advertising data
+      described above: analytics receives only a one-way hash of it (section 2.1),
+      and advertising receives nothing from the account. Crash reports do include
+      the account ID, so that an error can be matched with your cloud save
+      (section 2.3).</p>
     <p><strong>It is optional.</strong> The app offers the Play Games sign-in when
       it starts. If you dismiss it, decline it, or it fails, you can keep playing
       exactly as before, and the app does not ask again on its own; you can connect
@@ -192,8 +195,8 @@
       <li>technical details: the save format and app version that wrote it, the time
         it was written, and a random identifier of the installation that wrote it.</li>
     </ul>
-    <p>Your email address is not part of the cloud save; it is held only by Firebase
-      Authentication (section 2.6). Your Play Games player name reaches the cloud save
+    <p>Your email address is not part of the cloud save, and we do not receive it
+      (section 2.6). Your Play Games player name reaches the cloud save
       only as the profile name described above.</p>
     <p><strong>When it is uploaded.</strong> Automatically, without a separate
       prompt, whenever you are signed in and your game has changed since the last
@@ -310,9 +313,10 @@
     <p>Game progress stays on your device until you delete it; if you use the cloud
       save, a copy is kept in the cloud as described below. Analytics, ads, and
       diagnostic data are kept only for the retention periods configured in each
-      service, after which they are deleted automatically. Because none of it is
-      attached to your account, clearing the app's data or uninstalling the app resets
-      the identifiers that link it to your installation.</p>
+      service, after which they are deleted automatically. Clearing the app's data or
+      uninstalling the app resets the identifiers that link it to your installation;
+      if you signed in, deleting your cloud account also stops the link to your account
+      described in sections 2.1 and 2.3 for later data.</p>
     <p>Your Play Games sign-in account (section 2.6), your cloud save with its
       daily and weekly copies (section 2.7) and your leaderboard entry (section 2.8)
       are kept until you delete them — from
