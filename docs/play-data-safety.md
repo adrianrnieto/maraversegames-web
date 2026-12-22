@@ -62,13 +62,14 @@ Por qué cada respuesta:
   (`cloud_signin_required`) sale **apagado** (`0`). **Si alguna vez se pone a `1`, hay que
   cambiar estos dos tipos a *Required* y reenviar Data safety antes de activarlo.**
 - **Finalidad.** Enseñar "Conectado como …" y ligar el guardado en la nube (§4) al jugador. En 2.4.0 el `uid` no iba a Analytics ni a Sentry. **Desde 2.5.0 sí va a Analytics, hasheado: ver §6.** **Desde la release de Wildlifecollection#832 va también a Sentry, tal cual: ver §7.** Sigue sin ir a anuncios.
-- **Email: depende de lo que guarde Firebase.** El plugin pide el email a Google
-  (`PlayGamesAuthProviderHandler.java` llama a `.requestEmail()`), aunque la app no lo lee
-  (`toUser` en `src/cloud/auth.ts` se queda solo con `uid` y `displayName`). Después del
-  primer inicio de sesión de prueba, mira en Firebase › Authentication › Users la columna
-  *Identifier*: si sale un email, añade **Personal info › Email address** con las mismas
-  respuestas que User IDs; si sale `-`, no lo declares. La política ya vale para los dos
-  casos ("possibly your Google account email address").
+- **Email: no lo recibimos, no se declara.** El inicio de sesión actual es
+  `PlayGamesAuthPlugin.java` (Play Games v2): `requestServerSideAccess(webClientId, false)`
+  sin ningún scope extra, así que no pide el email a Google y la cuenta de Firebase no lo
+  tiene. La app tampoco lo lee (`toUser` en `src/cloud/auth.ts` se queda solo con `uid` y
+  `displayName`). La política (§2.6) y `delete-data.html` dicen "we do not receive your
+  email address". Si alguna vez se vuelve a pedir el email (otro plugin, un scope
+  nuevo), hay que añadir **Personal info › Email address** con las mismas respuestas que
+  User IDs y cambiar la política.
 - **Teléfono y foto:** no se declaran.
 - **La IP que Firebase Auth recoge al iniciar sesión** para evitar abusos no tiene tipo
   propio en Data safety y no se usa para sacar la ubicación, así que no cambia
