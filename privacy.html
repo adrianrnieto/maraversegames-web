@@ -23,7 +23,7 @@
   <div class="legal">
     <a class="back" href="index.html">← Back</a>
     <h1>Privacy Policy</h1>
-    <p>Wildlife Collection · Last updated: 11 November 2026</p>
+    <p>Wildlife Collection · Last updated: 22 December 2026</p>
 
     <p>This Privacy Policy explains how <strong>Wildlife Collection</strong>
       ("the app", "we", "us"), published by Maraverse Games, handles your
@@ -116,14 +116,17 @@
       installation identifiers to Google so the right configuration can be returned.
       They do not send anything about how you play.</p>
 
-    <h3>2.5 Card artwork downloads</h3>
-    <p>Most of the card artwork is not bundled inside the app: it is downloaded on
-      demand from our content-delivery network at
-      <code>wlc-assets.maraversegames.com</code>, hosted by
-      <strong>Cloudflare</strong>. As with any request over the internet, Cloudflare
-      processes your IP address and basic request metadata to deliver the files and
-      protect the service. We do not use these requests to build a profile of you,
-      and downloaded artwork is cached on your device so it is only fetched once.</p>
+    <h3>2.5 Downloading pictures</h3>
+    <p>To keep the app small, the pictures for some collections and for the weekly
+      events are not included when you install it. The app downloads them and
+      keeps them on your device. They come from our image storage at
+      <code>wlc-assets.maraversegames.com</code>, run by <strong>Cloudflare</strong>
+      (<a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>).
+      As with any download from the internet, Cloudflare receives your device's
+      IP address, basic technical details such as your Android version, and which
+      picture is being downloaded. We use Cloudflare only to deliver these
+      files. The download does <strong>not</strong> carry an identifier for you or
+      your cloud account, your advertising identifier, or any of your game progress.</p>
 
     <h3>2.6 Google Play Games sign-in</h3>
     <p>The app can sign you in with <strong>Google Play Games</strong>. When you
@@ -179,8 +182,8 @@
     <ul>
       <li>your <strong>game progress</strong>: the same data described in section 1 —
         your collection, coins, experience and level, packs opened, quests,
-        achievements, streaks, activity history and settings — packed into a single
-        compressed block;</li>
+        achievements, streaks, activity history, settings and your Top 10 of
+        favourite cards — packed into a single compressed block;</li>
       <li>your in-game <strong>profile name</strong> and avatar (the profile name
         starts as your Play Games player name when you sign in without having chosen
         one, and is whatever you type once you change it), and a short
@@ -215,8 +218,8 @@
     <p><strong>How long it is kept.</strong> Until you delete your cloud account.
       There is no automatic expiry, and uninstalling the app does <strong>not</strong>
       delete it. <strong>Deleting it:</strong> <code>Settings › Account › Delete
-      cloud account</code> first deletes the save and its daily and weekly copies,
-      then the account. If the save cannot be deleted (for example, you are offline),
+      cloud account</code> first deletes the save, its daily and weekly copies and
+      your leaderboard and ranking entries (section 2.8), then the account. If the save cannot be deleted (for example, you are offline),
       the account is not deleted either and the app tells you, so you can try again.
       After that the app does not upload again unless you tap <em>Connect</em>, which
       starts a new account with no cloud save. Your game on the device is not
@@ -237,10 +240,12 @@
         <strong>points</strong> your collection is worth (a number worked out from your
         cards, with how it splits between species, variants and foil cards) and your
         <strong>total experience points</strong>;</li>
-      <li>a few <strong>profile statistics</strong>: your level, the collections you have
-        completed, how many foil cards, variants and favourites you have, how many packs
-        you have opened, your Wild Trivia answers, accuracy and best run, and the month
-        you started playing;</li>
+      <li>a few <strong>profile statistics</strong>: your level, the background you chose
+        for your profile, which collections and weekly events you have completed, how
+        many Wild Trivia weeks you have finished first, how many foil cards, variants and
+        favourites you have, how many packs you have opened, your Wild Trivia answers,
+        accuracy and best run, and the month you started playing;</li>
+      <li>your <strong>Top 10 of favourite cards</strong>, if you made one;</li>
       <li>the time the entry was last updated.</li>
     </ul>
     <p><strong>Who can see it.</strong> Unlike the cloud save, this entry is
@@ -248,7 +253,9 @@
       Games can read the entries, and the app shows them each player's name, avatar,
       number of cards, points and position. When another player taps your row they also
       see the profile statistics above (the name of a completed collection is only shown
-      to players who have unlocked that collection themselves) and, in broad terms
+      to players who have unlocked that collection themselves), your Top 10 of
+      favourite cards if you made one (to keep it to yourself, turn off &ldquo;Show on
+      my public profile&rdquo; where you choose the cards) and, in broad terms
       (today, this week, this month, longer), how recently your numbers last changed.
       You can hide that last line with &ldquo;Hide my activity&rdquo;, under the
       leaderboard or in <code>Settings › Privacy</code>; the entry still records when
@@ -256,6 +263,10 @@
       strangers; you can change it at any time in your profile, and the entry follows
       within about an hour. Players who are not signed in do not see the leaderboard
       and do not appear in it.</p>
+    <p><strong>Weekly rankings.</strong> The weekly events and Wild Trivia have a
+      ranking of their own, where other signed-in players see your player name, your
+      avatar and the points you have made that week. It is stored in the same Cloud
+      Firestore database, under your user ID.</p>
     <p><strong>When it is updated.</strong> Automatically, without a separate prompt,
       when your cards, points, statistics, experience, avatar or name change, at most about once an hour.
       There is no separate switch to leave the leaderboard: you appear in it while you
@@ -267,8 +278,8 @@
       analytics, advertising or profiling, and it is not shared with anyone other than
       Google as our service provider and the other players who view the leaderboard.</p>
     <p><strong>How long it is kept.</strong> Until you delete your cloud account:
-      <code>Settings › Account › Delete cloud account</code> deletes the entry together
-      with the cloud save and its copies. Uninstalling the app does
+      <code>Settings › Account › Delete cloud account</code> deletes the entry and your
+      weekly ranking entries together with the cloud save and its copies. Uninstalling the app does
       <strong>not</strong> delete it.</p>
 
     <h2>3. Legal bases (EEA and UK users)</h2>
